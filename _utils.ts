@@ -57,8 +57,9 @@ export async function proxyTo(
 	const method = req.method.toUpperCase();
 	const targetUrl = new URL(`${OPENROUTER_BASE}/${subPath.replace(/^\//, "")}`);
 	const url = new URL(req.url);
-	url.searchParams.forEach((v, k) => targetUrl.searchParams.set(k, v));
-
+	url.searchParams.forEach((v, k) => {
+		targetUrl.searchParams.set(k, v);
+	});
 	const headers = buildForwardHeaders(req);
 	const init: RequestInit = { method, headers, redirect: "manual" };
 	if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
