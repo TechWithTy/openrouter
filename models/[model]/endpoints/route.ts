@@ -7,7 +7,8 @@ export async function OPTIONS(req: Request): Promise<Response> {
 
 export async function GET(
 	req: Request,
-	{ params }: { params: { model: string } },
+	{ params }: { params: Promise<{ model: string }> },
 ): Promise<Response> {
-	return proxyTo(req, `/models/${params.model}/endpoints`);
+	const { model } = await params;
+	return proxyTo(req, `/models/${model}/endpoints`);
 }

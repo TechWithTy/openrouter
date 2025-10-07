@@ -7,7 +7,8 @@ export async function OPTIONS(req: Request): Promise<Response> {
 
 export async function GET(
 	req: Request,
-	{ params }: { params: { id: string } },
+	{ params }: { params: Promise<{ id: string }> },
 ): Promise<Response> {
-	return proxyTo(req, `/generations/${params.id}`);
+	const { id } = await params;
+	return proxyTo(req, `/generations/${id}`);
 }
